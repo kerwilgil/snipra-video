@@ -16,13 +16,14 @@
 <p align="center">
   <a href="#vista-previa">Capturas</a> ·
   <a href="#funcionalidades">Funcionalidades</a> ·
-  <a href="#nvidia-nim-modelos-dinámicos">NVIDIA NIM</a> ·
+  <a href="#proveedores-de-ia">Proveedores de IA</a> ·
   <a href="#plataformas-y-estado-real">Plataformas</a> ·
   <a href="#instalación-y-desarrollo">Instalación</a> ·
+  <a href="#configuración">Configuración</a> ·
   <a href="#validación-y-limitaciones">Pruebas</a>
 </p>
 
-> **Snipra 1.0.0 · macOS Apple Silicon (arm64).** Descarga `Snipra.app` desde [Releases](https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0). La app **no está notarizada** (firma ad hoc): macOS pedirá autorizarla manualmente. Windows se ejecuta desde el código fuente.
+> **Snipra 1.0.0 · macOS Apple Silicon (arm64).** Descarga `Snipra.app` desde [Releases](https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0). La app **no está notarizada** (firma ad hoc): macOS pedirá autorizarla manualmente. En Windows, Snipra se ejecuta desde el código fuente.
 
 ### Descargar para macOS (Apple Silicon)
 
@@ -94,6 +95,21 @@ Capturas de una ejecución anterior con material de demostración. Los catálogo
 - Emparejamiento con aprobación humana y token local, creación de trabajos y consulta de progreso.
 - Contrato **PAGE_URL_ONLY**: no intercepta streams, no descifra DRM ni garantiza disponibilidad de todos los sitios.
 
+## Proveedores de IA
+
+Snipra funciona sin IA externa. Por defecto usa el proveedor `naive`, que trabaja sin conexión y sin claves. Los demás son opcionales y se eligen en Ajustes o en `backend/.env` (`LLM_PROVIDER`):
+
+| Proveedor | Valor | Qué necesita |
+|---|---|---|
+| Local (por defecto) | `naive` | Nada. Reglas heurísticas locales. |
+| OpenAI | `openai` | `OPENAI_API_KEY`. |
+| Claude API | `claude` | `ANTHROPIC_API_KEY`. |
+| NVIDIA NIM | `nvidia` | `NVIDIA_API_KEY`. Catálogo dinámico de texto y visión (ver abajo). |
+| Claude Code (CLI) | `claude_code` | El CLI instalado y con sesión en el equipo. Consume la cuota de tu suscripción, no créditos de API. |
+| Codex (CLI) | `codex` | El CLI instalado y con sesión en el equipo. Consume la cuota de tu suscripción, no créditos de API. |
+
+Si el proveedor elegido falla, la detección vuelve al modo local y lo deja anotado en el trabajo. Los proveedores por CLI son más lentos porque lanzan un proceso por llamada.
+
 ## NVIDIA NIM: modelos dinámicos
 
 El selector de NVIDIA no está atado a una lista fija de modelos. Snipra consulta el catálogo del proveedor, presenta opciones compatibles de **texto y visión** y permite elegir entre:
@@ -164,6 +180,20 @@ powershell -ExecutionPolicy Bypass -File scripts/start-snipra.ps1 -NoVision -NoO
 
 Abrir `http://localhost:5173`.
 
+Opciones del script: `-NoVision` instala el backend sin el extra de visión (el reencuadre usa recorte centrado o desenfoque), `-NoOpen` no abre el navegador, y `-BackendPort` y `-FrontendPort` cambian los puertos (8000 y 5173 por defecto). `Start-Snipra.bat` y `Stop-Snipra.bat` arrancan y detienen Snipra con doble clic.
+
+### macOS desde el código fuente
+
+Requisitos: Node.js con npm. El launcher instala con Homebrew lo que falte (`uv` y FFmpeg) y, si Homebrew no está, también lo instala.
+
+```sh
+git clone https://github.com/kerwilgil/snipra-video.git
+cd snipra-video
+./Start-Snipra.command
+```
+
+El launcher crea `backend/.env` a partir de `backend/.env.example` si no existe, instala el backend con el extra de visión (o la base si eso falla; `NO_VISION=1` lo omite), instala el frontend y abre el navegador. `BACKEND_PORT` y `FRONTEND_PORT` cambian los puertos.
+
 ### Extensión
 
 1. Arranca Snipra y comprueba que responde la API.
@@ -171,6 +201,25 @@ Abrir `http://localhost:5173`.
 3. Pulsa **Conectar con Snipra** y aprueba el emparejamiento en el frontend local.
 
 La extensión no instala el backend ni lo mantiene activo por sí sola. Más detalles en [`docs/BROWSER_EXTENSION.md`](docs/BROWSER_EXTENSION.md).
+
+## Configuración
+
+La configuración del backend vive en `backend/.env`. Los launchers lo crean desde [`backend/.env.example`](backend/.env.example) la primera vez, y la mayoría de opciones también se cambian desde **Ajustes** en la app.
+
+| Variable | Por defecto | Para qué sirve |
+|---|---|---|
+| `LLM_PROVIDER` / `LLM_MODEL` | `naive` / vacío | Proveedor de IA y modelo. Vacío usa el modelo por defecto del proveedor. |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `NVIDIA_API_KEY` | vacías | Claves de los proveedores opcionales. |
+| `WHISPER_MODEL` | `base` | Modelo de transcripción: `tiny`, `base`, `small`, `medium` o `large-v3`. |
+| `WHISPER_DEVICE` / `WHISPER_COMPUTE_TYPE` | `cpu` / `int8` | Dispositivo (`cpu`, `cuda`, `auto`) y precisión. |
+| `REFRAME_MODE` | `auto` | Modo de reencuadre. El seguimiento de sujeto necesita el extra `vision`. |
+| `DEFAULT_FORMATS` | `9x16` | Formatos de salida por defecto. |
+| `DECISION_ENGINE_ENABLED` | `false` | Recomendaciones de decisión opcionales; la detección y el scoring siguen mandando. |
+| `YT_DLP_COOKIES_FROM_BROWSER` | `auto` | Sesión de navegador para yt-dlp: `auto`, `none`, `chrome`, `brave`, `edge`, `firefox` o `cookies_file`. |
+| `YT_DLP_COOKIES_PATH` | vacía | Ruta absoluta a un archivo de cookies `.txt`. |
+| `ALLOW_PRIVATE_DOWNLOADS` | `false` | Permite descargar desde direcciones de red privada. Actívalo solo en una LAN de confianza. |
+
+Los datos de trabajo, la base SQLite, los logs y las exportaciones se guardan en `storage/`, en la raíz del proyecto.
 
 ## Validación y limitaciones
 
@@ -250,10 +299,13 @@ Las pruebas completas de medios requieren que los componentes y capacidades FFmp
 | [Extensión](docs/BROWSER_EXTENSION.md) | Instalación, emparejamiento y PAGE_URL_ONLY |
 | [Flujo de trabajo con IA](docs/AI_WORKFLOW.md) | Evidencia y límites del desarrollo asistido |
 | [Caso de estudio con IA](docs/AI_CASE_STUDY.md) | Dependencia de ejecución y aprendizaje |
+| [Instalación en macOS](docs/INSTALL_MACOS.md) | Gatekeeper, verificación y límites de la build arm64 |
+| [Cumplimiento de licencias](docs/LICENSE_COMPLIANCE.md) | FFmpeg, bibliotecas incluidas y código fuente correspondiente |
+| [Página del proyecto](docs/index.html) | Landing estática lista para GitHub Pages (carpeta `docs/`) |
 
+## Licencia
 
-
-Licencia del código fuente: [MIT](LICENSE). Los componentes de terceros conservan sus propias licencias.
+Código fuente bajo licencia [MIT](LICENSE), © 2026 Kerwil Gil. Los componentes de terceros conservan sus propias licencias; la app de macOS incluye FFmpeg bajo GPL-3.0-or-later. Detalle en [`docs/LICENSE_COMPLIANCE.md`](docs/LICENSE_COMPLIANCE.md).
 
 ---
 
