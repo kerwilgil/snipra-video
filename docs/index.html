@@ -7,152 +7,203 @@
   <meta name="description" content="Snipra convierte un video largo en clips 9:16, 1:1 y 16:9 con subtítulos, en tu propio equipo. Código abierto (MIT). IA externa opcional.">
   <meta property="og:title" content="Snipra · Clips de tus videos, hechos en tu equipo">
   <meta property="og:description" content="Importa un video o una URL, deja que Snipra encuentre los momentos y exporta clips con subtítulos. Local-first y de código abierto.">
-  <meta name="theme-color" content="#080B2B">
+  <meta name="theme-color" content="#07080c">
   <link rel="icon" href="assets/snipra-logo.png">
   <link rel="stylesheet" href="landing.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <header class="top">
-    <a class="brand" href="#">
-      <img src="assets/snipra-logo.png" alt="" width="36" height="36">
-      <span>Snipra</span>
-    </a>
-    <nav aria-label="Principal">
-      <a href="#como">Cómo trabaja</a>
-      <a href="#privacidad">Privacidad</a>
-      <a href="#empezar">Empezar</a>
-      <a href="https://github.com/kerwilgil/snipra-video">GitHub</a>
-    </nav>
+    <div class="wrap top-row">
+      <a class="brand" href="#">
+        <img src="assets/snipra-logo.png" alt="" width="28" height="28">
+        <span>Snipra</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#recorrido">Producto</a>
+        <a href="#empezar">Empezar</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <div class="top-actions">
+        <a class="pill" href="https://github.com/kerwilgil/snipra-video">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn primary sm" href="#empezar">Empezar <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </header>
 
   <main id="contenido">
     <section class="hero">
-      <div class="hero-copy">
-        <h1>Del video largo a clips listos para publicar, sin que salga de tu equipo.</h1>
+      <div class="wrap hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Código abierto · MIT · versión 1.0.0</p>
+        <h1>Del video largo a clips listos, <span>sin salir de tu equipo.</span></h1>
         <p class="lede">Snipra transcribe tu video, encuentra los momentos con más fuerza y los exporta en vertical, cuadrado y horizontal, con subtítulos. Todo corre en local. La IA externa es opcional.</p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Descargar para macOS</a>
-          <a class="btn primary" href="#windows">Usar en Windows</a>
-          <a class="btn" href="https://github.com/kerwilgil/snipra-video">Ver el código</a>
+          <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Descargar para macOS <span aria-hidden="true">→</span></a>
+          <a class="btn primary" href="#windows">Usar en Windows <span aria-hidden="true">→</span></a>
         </div>
-        <p class="fine">Versión 1.0.0 para Mac con Apple Silicon, sin notarizar. En Windows se ejecuta desde el código fuente. Licencia MIT.</p>
-      </div>
-
-      <figure class="cut" aria-label="Un video largo del que salen tres clips en formato 9:16, 1:1 y 16:9">
-        <div class="source">
-          <svg class="wave" viewBox="0 0 640 60" preserveAspectRatio="none" aria-hidden="true"><rect x="3" y="22.5" width="4" height="15.0" rx="2"/><rect x="13" y="14.6" width="4" height="30.8" rx="2"/><rect x="23" y="11.4" width="4" height="37.1" rx="2"/><rect x="33" y="13.2" width="4" height="33.6" rx="2"/><rect x="43" y="17.6" width="4" height="24.7" rx="2"/><rect x="53" y="21.6" width="4" height="16.9" rx="2"/><rect x="63" y="22.4" width="4" height="15.3" rx="2"/><rect x="73" y="19.6" width="4" height="20.9" rx="2"/><rect x="83" y="14.9" width="4" height="30.2" rx="2"/><rect x="93" y="11.6" width="4" height="36.7" rx="2"/><rect x="103" y="12.6" width="4" height="34.7" rx="2"/><rect x="113" y="18.7" width="4" height="22.6" rx="2"/><rect x="123" y="16.8" width="4" height="26.5" rx="2"/><rect x="133" y="7.4" width="4" height="45.3" rx="2"/><rect x="143" y="2.0" width="4" height="56.0" rx="2"/><rect x="153" y="3.1" width="4" height="53.7" rx="2"/><rect x="163" y="10.4" width="4" height="39.2" rx="2"/><rect x="173" y="21.1" width="4" height="17.9" rx="2"/><rect x="183" y="14.2" width="4" height="31.7" rx="2"/><rect x="193" y="8.6" width="4" height="42.7" rx="2"/><rect x="203" y="8.8" width="4" height="42.5" rx="2"/><rect x="213" y="13.3" width="4" height="33.4" rx="2"/><rect x="223" y="19.1" width="4" height="21.9" rx="2"/><rect x="233" y="22.1" width="4" height="15.7" rx="2"/><rect x="243" y="22.1" width="4" height="15.8" rx="2"/><rect x="253" y="19.9" width="4" height="20.3" rx="2"/><rect x="263" y="16.2" width="4" height="27.5" rx="2"/><rect x="273" y="15.2" width="4" height="29.6" rx="2"/><rect x="283" y="18.6" width="4" height="22.7" rx="2"/><rect x="293" y="18.9" width="4" height="22.3" rx="2"/><rect x="303" y="10.0" width="4" height="40.0" rx="2"/><rect x="313" y="3.8" width="4" height="52.5" rx="2"/><rect x="323" y="3.1" width="4" height="53.7" rx="2"/><rect x="333" y="9.0" width="4" height="42.0" rx="2"/><rect x="343" y="19.4" width="4" height="21.2" rx="2"/><rect x="353" y="14.6" width="4" height="30.8" rx="2"/><rect x="363" y="7.0" width="4" height="46.0" rx="2"/><rect x="373" y="5.3" width="4" height="49.4" rx="2"/><rect x="383" y="9.2" width="4" height="41.6" rx="2"/><rect x="393" y="16.2" width="4" height="27.6" rx="2"/><rect x="403" y="22.4" width="4" height="15.2" rx="2"/><rect x="413" y="19.4" width="4" height="21.2" rx="2"/><rect x="423" y="20.4" width="4" height="19.3" rx="2"/><rect x="433" y="21.4" width="4" height="17.3" rx="2"/><rect x="443" y="18.7" width="4" height="22.6" rx="2"/><rect x="453" y="19.4" width="4" height="21.1" rx="2"/><rect x="463" y="20.6" width="4" height="18.7" rx="2"/><rect x="473" y="13.2" width="4" height="33.5" rx="2"/><rect x="483" y="6.8" width="4" height="46.5" rx="2"/><rect x="493" y="4.6" width="4" height="50.8" rx="2"/><rect x="503" y="8.6" width="4" height="42.8" rx="2"/><rect x="513" y="17.9" width="4" height="24.2" rx="2"/><rect x="523" y="15.8" width="4" height="28.4" rx="2"/><rect x="533" y="6.6" width="4" height="46.7" rx="2"/><rect x="543" y="3.0" width="4" height="54.0" rx="2"/><rect x="553" y="5.8" width="4" height="48.4" rx="2"/><rect x="563" y="13.2" width="4" height="33.6" rx="2"/><rect x="573" y="21.6" width="4" height="16.8" rx="2"/><rect x="583" y="17.5" width="4" height="25.0" rx="2"/><rect x="593" y="16.1" width="4" height="27.9" rx="2"/><rect x="603" y="18.4" width="4" height="23.2" rx="2"/><rect x="613" y="22.1" width="4" height="15.9" rx="2"/><rect x="623" y="21.1" width="4" height="17.7" rx="2"/><rect x="633" y="21.9" width="4" height="16.2" rx="2"/></svg>
-          <span class="mark m1"></span>
-          <span class="mark m2"></span>
-          <span class="mark m3"></span>
+        <div class="alt">
+          <span>¿Prefieres compilarlo?</span>
+          <a class="pill" href="https://github.com/kerwilgil/snipra-video">Ver el código <span class="mono">kerwilgil/snipra-video</span></a>
         </div>
-        <div class="frames">
-          <div class="frame f916"><span>9:16</span></div>
-          <div class="frame f11"><span>1:1</span></div>
-          <div class="frame f169"><span>16:9</span></div>
+        <p class="meta mono">Mac con Apple Silicon, macOS 27 o superior <span aria-hidden="true">/</span> Windows desde el código fuente</p>
+      </div>
+
+      <div class="wrap">
+        <figure class="window hero-shot">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Crear clips · Snipra</span></div>
+          <img src="screenshots/promo/snipra-01-dashboard.png" width="1920" height="1080" alt="Pantalla de Snipra para crear clips: URL o archivo, formatos de salida, número de clips e IA de detección">
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="que-hace">
+      <div class="wrap">
+        <header class="head">
+          <p class="kicker"><span>01</span>Qué hace</p>
+          <h2 id="que-hace">Un solo flujo, del archivo al clip publicado</h2>
+          <p class="sub">Sin subir tu material a ningún servicio para cortarlo.</p>
+        </header>
+        <div class="cards">
+          <article class="card">
+            <h3>Encuentra los momentos <span>Tú eliges quién decide.</span></h3>
+            <ul>
+              <li>Reglas editoriales locales, sin claves ni internet</li>
+              <li>Opcional: OpenAI, Claude, NVIDIA NIM, Claude Code o Codex</li>
+              <li>Si el proveedor falla, vuelve a la detección local</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Exporta en cada formato <span>Uno por red social.</span></h3>
+            <ul>
+              <li>9:16, 1:1 y 16:9 con reencuadre</li>
+              <li>Subtítulos quemados con estilo, tamaño y posición</li>
+              <li>Composiciones con orden y transiciones</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Revisa la entrega <span>Sin sorpresas al publicar.</span></h3>
+            <ul>
+              <li>FFmpeg Doctor y Delivery QC en cada salida</li>
+              <li>Resultado PASS, WARN o FAIL, sin maquillar</li>
+              <li>Color, HDR a SDR, estabilización, ruido y audio</li>
+            </ul>
+          </article>
         </div>
-        <figcaption>Un video de origen, tres momentos, tres formatos.</figcaption>
-      </figure>
-    </section>
-
-    <section class="how" id="como">
-      <h2>Cómo trabaja</h2>
-      <div class="how-grid">
-        <ol class="steps">
-          <li>
-            <h3>Importa</h3>
-            <p>Un archivo de tu equipo o la URL de una página pública compatible con yt-dlp. También desde la extensión para Chrome, Edge y Brave.</p>
-          </li>
-          <li>
-            <h3>Transcribe</h3>
-            <p>faster-whisper genera la transcripción en tu equipo, con el modelo que elijas.</p>
-          </li>
-          <li>
-            <h3>Encuentra los momentos</h3>
-            <p>Reglas editoriales locales por defecto. Si quieres, conecta OpenAI, Claude, NVIDIA NIM o tu suscripción de Claude Code o Codex.</p>
-          </li>
-          <li>
-            <h3>Renderiza</h3>
-            <p>Clips en 9:16, 1:1 y 16:9 con reencuadre y subtítulos. Puedes unirlos en una composición con orden y transiciones.</p>
-          </li>
-          <li>
-            <h3>Revisa la entrega</h3>
-            <p>FFmpeg Doctor y Delivery QC marcan cada salida como PASS, WARN o FAIL. Un aviso real se muestra como aviso.</p>
-          </li>
-        </ol>
-        <figure class="shot">
-          <img src="screenshots/promo/snipra-01-dashboard.png" width="1920" height="1080" loading="lazy" alt="Panel de Snipra con la creación de un trabajo y sus opciones">
-        </figure>
       </div>
     </section>
 
-    <section class="gallery" aria-labelledby="galeria">
-      <h2 id="galeria">Así se ve</h2>
-      <div class="gallery-grid">
-        <figure class="tall">
-          <img src="screenshots/promo/snipra-03-clips.png" width="1920" height="2000" loading="lazy" alt="Clips generados con miniaturas, puntuación y descargas en tres formatos">
-          <figcaption>Clips generados, cada uno con sus tres formatos.<span class="credit">Fotogramas de Big Buck Bunny © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/promo/snipra-04-composicion.png" width="1920" height="1800" loading="lazy" alt="Selección y orden de clips para una composición">
-          <figcaption>Composición: elige clips y ordénalos.<span class="credit">Fotogramas de Big Buck Bunny © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/promo/snipra-05-media-foundation.png" width="1920" height="1080" loading="lazy" alt="Opciones de color, estabilización, ruido y audio">
-          <figcaption>Color, HDR a SDR, estabilización, ruido y audio.</figcaption>
-        </figure>
+    <section class="block" id="recorrido" aria-labelledby="recorrido-t">
+      <div class="wrap">
+        <header class="head">
+          <p class="kicker"><span>02</span>Recorrido</p>
+          <h2 id="recorrido-t">Las pantallas que vas a usar</h2>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Pantallas de Snipra">
+          <button role="tab" id="t-crear" aria-controls="p-crear" aria-selected="true">Crear</button>
+          <button role="tab" id="t-clips" aria-controls="p-clips" aria-selected="false" tabindex="-1">Clips</button>
+          <button role="tab" id="t-comp" aria-controls="p-comp" aria-selected="false" tabindex="-1">Composición</button>
+          <button role="tab" id="t-mejoras" aria-controls="p-mejoras" aria-selected="false" tabindex="-1">Mejoras</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-crear" aria-labelledby="t-crear">
+          <div class="panel-copy">
+            <h3>Pega una URL o sube un archivo</h3>
+            <p>Elige qué quieres hacer con el video y en qué formatos.</p>
+            <ul class="checks">
+              <li>Crear clips, descargar el original o extraer solo el audio</li>
+              <li>URLs públicas compatibles con yt-dlp, o un archivo de tu equipo</li>
+              <li>Extensión para Chrome, Edge y Brave que envía solo la URL</li>
+            </ul>
+          </div>
+          <figure class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Nuevo trabajo</span></div>
+            <img src="screenshots/promo/snipra-02-ingest.png" width="1920" height="1080" loading="lazy" alt="Formulario de nuevo trabajo con fuente, formatos de salida y modo de procesamiento">
+          </figure>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-clips" aria-labelledby="t-clips">
+          <div class="panel-copy">
+            <h3>Cada clip, en sus tres formatos</h3>
+            <p>Revisa, reproduce y descarga lo que Snipra encontró.</p>
+            <ul class="checks">
+              <li>Puntuación y motivo de cada corte</li>
+              <li>Descargas 9:16, 1:1 y 16:9 por separado</li>
+              <li>Edita el texto o reintenta el trabajo</li>
+            </ul>
+          </div>
+          <figure class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Clips generados</span></div>
+            <img src="screenshots/promo/snipra-03-clips.png" width="1920" height="2000" loading="lazy" alt="Clips generados con miniaturas, puntuación y descargas en tres formatos">
+            <figcaption class="credit">Fotogramas de Big Buck Bunny © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption>
+          </figure>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-comp" aria-labelledby="t-comp">
+          <div class="panel-copy">
+            <h3>Une clips en un video nuevo</h3>
+            <p>Recopilados, mejores momentos o resúmenes con tu propio material.</p>
+            <ul class="checks">
+              <li>Elige clips y ordénalos</li>
+              <li>Transición y duración del cruce</li>
+              <li>Música de fondo opcional</li>
+            </ul>
+          </div>
+          <figure class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Componer video</span></div>
+            <img src="screenshots/promo/snipra-04-composicion.png" width="1920" height="1800" loading="lazy" alt="Selección y orden de clips para una composición">
+            <figcaption class="credit">Fotogramas de Big Buck Bunny © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption>
+          </figure>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-mejoras" aria-labelledby="t-mejoras">
+          <div class="panel-copy">
+            <h3>Mejora el material antes de cortar</h3>
+            <p>Ajustes opcionales por trabajo, todos locales.</p>
+            <ul class="checks">
+              <li>Color y paso de HDR a SDR</li>
+              <li>Estabilización y reducción de ruido</li>
+              <li>Limpieza de audio y estilo de subtítulos</li>
+            </ul>
+          </div>
+          <figure class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Mejoras de medios</span></div>
+            <img src="screenshots/promo/snipra-05-media-foundation.png" width="1920" height="1080" loading="lazy" alt="Opciones de color, estabilización, ruido, audio y subtítulos">
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="private" id="privacidad">
-      <h2>Tus videos se quedan contigo</h2>
-      <div class="private-grid">
-        <ul class="facts">
-          <li>Trabajos, base de datos y exportaciones se guardan en tu equipo. Los servicios de Snipra solo escuchan en loopback.</li>
-          <li>Sin configurar nada, Snipra no usa ninguna IA externa ni pide claves.</li>
-          <li>Si activas un proveedor, solo recibe lo que necesita esa tarea, y nunca cambia de modelo sin decírtelo.</li>
-          <li>La extensión envía solo la URL de la página. No pide permisos de cookies ni de tráfico de red, y no toca DRM.</li>
-        </ul>
-        <table class="providers">
-          <caption>Proveedores de IA</caption>
-          <thead><tr><th scope="col">Proveedor</th><th scope="col">Necesita</th></tr></thead>
-          <tbody>
-            <tr><td>Local (por defecto)</td><td>Nada</td></tr>
-            <tr><td>OpenAI</td><td>Clave de API</td></tr>
-            <tr><td>Claude API</td><td>Clave de API</td></tr>
-            <tr><td>NVIDIA NIM</td><td>Clave de API</td></tr>
-            <tr><td>Claude Code o Codex</td><td>El CLI con tu sesión</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="platforms" aria-labelledby="plataformas">
-      <h2 id="plataformas">Dónde funciona</h2>
-      <dl>
-        <div><dt>macOS con Apple Silicon</dt><dd>App 1.0.0 (M1 o posterior, macOS 27.0 o superior). Firma ad hoc, sin notarizar: la autorizas a mano en Privacidad y seguridad.</dd></div>
-        <div><dt>Windows</dt><dd>Desde el código fuente, con un launcher que arranca todo.</dd></div>
-        <div><dt>Chrome, Edge y Brave</dt><dd>Extensión que envía la página actual a tu Snipra local.</dd></div>
-        <div><dt>macOS Intel y Linux</dt><dd>Sin distribución oficial por ahora.</dd></div>
-      </dl>
-    </section>
-
-    <section class="start" id="empezar">
-      <h2>Empezar</h2>
-      <div class="start-grid">
-        <article>
-          <h3>Mac con Apple Silicon</h3>
-          <ol>
-            <li>Descarga <code>snipra-macos-1.0.0-arm64.zip</code> y <code>SHA256SUMS</code> desde la release.</li>
-            <li>Comprueba la descarga con <code>shasum -a 256 -c SHA256SUMS</code>.</li>
-            <li>Mueve <code>Snipra.app</code> a Aplicaciones y ábrela. Cuando macOS la bloquee, ve a Ajustes del Sistema, Privacidad y seguridad, Abrir igualmente.</li>
+    <section class="block" id="empezar" aria-labelledby="empezar-t">
+      <div class="wrap">
+        <header class="head">
+          <p class="kicker"><span>03</span>Cómo empezar</p>
+          <h2 id="empezar-t">Instálalo y crea tu primer clip</h2>
+          <p class="sub">En Mac es una app. En Windows, un script lo arranca todo.</p>
+        </header>
+        <div class="start-grid">
+          <ol class="steps">
+            <li><p class="mono">Paso 01</p><h3>Importa tu video</h3><p>Un archivo de tu equipo o la URL de una página pública.</p></li>
+            <li><p class="mono">Paso 02</p><h3>Deja que lo analice</h3><p>faster-whisper transcribe en tu equipo y Snipra marca los momentos.</p></li>
+            <li><p class="mono">Paso 03</p><h3>Exporta y revisa</h3><p>Clips en tres formatos, con subtítulos y un control de calidad por salida.</p></li>
           </ol>
-          <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Ir a la release 1.0.0</a>
-        </article>
-        <article id="windows">
-          <h3>Windows, desde el código</h3>
-          <p>Necesitas Python 3.11 o superior, uv, Node.js y FFmpeg en el PATH.</p>
+          <div class="options">
+            <article class="option featured">
+              <p class="tag">Recomendado</p>
+              <h3>Mac con Apple Silicon</h3>
+              <p>App autocontenida: trae su propio Python, FFmpeg y el modelo de transcripción base.</p>
+              <ul class="checks">
+                <li>M1 o posterior, macOS 27.0 o superior</li>
+                <li>Verifica el ZIP con <code>SHA256SUMS</code></li>
+                <li>Sin notarizar: la autorizas en Privacidad y seguridad</li>
+              </ul>
+              <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Descargar la versión 1.0.0 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="option" id="windows">
+              <h3>Windows, desde el código</h3>
+              <p>Necesitas Python 3.11 o superior, uv, Node.js y FFmpeg en el PATH.</p>
 <pre><code>git clone https://github.com/kerwilgil/snipra-video.git
 cd snipra-video/backend
 uv sync --locked --python 3.11
@@ -160,16 +211,140 @@ cd ../frontend
 npm ci
 cd ..
 powershell -ExecutionPolicy Bypass -File scripts/start-snipra.ps1 -NoVision -NoOpen</code></pre>
-          <p>Luego abre <code>http://localhost:5173</code>.</p>
-          <a class="btn" href="https://github.com/kerwilgil/snipra-video#instalación-y-desarrollo">Guía completa</a>
-        </article>
+              <p>Luego abre <code>http://localhost:5173</code>.</p>
+              <a class="link" href="https://github.com/kerwilgil/snipra-video#instalación-y-desarrollo">Guía completa <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="privacidad" aria-labelledby="privacidad-t">
+      <div class="wrap">
+        <header class="head">
+          <p class="kicker"><span>04</span>Privacidad</p>
+          <h2 id="privacidad-t">Tus videos se quedan contigo</h2>
+        </header>
+        <div class="private-grid">
+          <ul class="checks big">
+            <li>Trabajos, base de datos y exportaciones se guardan en tu equipo. Los servicios de Snipra solo escuchan en loopback.</li>
+            <li>Sin configurar nada, Snipra no usa ninguna IA externa ni pide claves.</li>
+            <li>Si activas un proveedor, solo recibe lo que necesita esa tarea, y nunca cambia de modelo sin decírtelo.</li>
+            <li>La extensión envía solo la URL de la página. No pide permisos de cookies ni de tráfico de red, y no toca DRM.</li>
+          </ul>
+          <table class="providers">
+            <caption>Proveedores de IA</caption>
+            <thead><tr><th scope="col">Proveedor</th><th scope="col">Necesita</th></tr></thead>
+            <tbody>
+              <tr><td>Local (por defecto)</td><td>Nada</td></tr>
+              <tr><td>OpenAI</td><td>Clave de API</td></tr>
+              <tr><td>Claude API</td><td>Clave de API</td></tr>
+              <tr><td>NVIDIA NIM</td><td>Clave de API</td></tr>
+              <tr><td>Claude Code o Codex</td><td>El CLI con tu sesión</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq" aria-labelledby="faq-t">
+      <div class="wrap faq-grid">
+        <header class="head">
+          <p class="kicker"><span>05</span>Preguntas</p>
+          <h2 id="faq-t">Preguntas frecuentes</h2>
+          <p class="sub">¿Falta algo? Pregúntalo en <a href="https://github.com/kerwilgil/snipra-video/issues">GitHub</a>.</p>
+        </header>
+        <div class="faq">
+          <details><summary>¿Snipra es gratis?</summary><p>Sí. Es código abierto bajo licencia MIT.</p></details>
+          <details><summary>¿Necesito internet o una clave de IA?</summary><p>No. Por defecto detecta los momentos con reglas locales. Internet solo hace falta para descargar videos por URL, usar un proveedor de IA o bajar un modelo de transcripción distinto del base.</p></details>
+          <details><summary>¿Qué IA puedo conectar?</summary><p>OpenAI, Claude y NVIDIA NIM con tu clave de API, o Claude Code y Codex con la sesión de su CLI. Si el proveedor falla, Snipra vuelve a la detección local.</p></details>
+          <details><summary>¿Funciona en Windows?</summary><p>Sí, desde el código fuente, con el script <code>scripts/start-snipra.ps1</code> que arranca el backend y la interfaz. macOS Intel y Linux no tienen distribución oficial por ahora.</p></details>
+          <details><summary>¿Por qué macOS me pide autorizar la app?</summary><p>La versión 1.0.0 tiene firma ad hoc y no está notarizada por Apple. Ábrela una vez, ve a Ajustes del Sistema, Privacidad y seguridad, y pulsa Abrir igualmente.</p></details>
+          <details><summary>¿Dónde se guardan mis videos?</summary><p>En tu equipo: trabajos, base de datos y exportaciones viven en local, y los servicios solo escuchan en loopback.</p></details>
+          <details><summary>¿Desde dónde puedo importar?</summary><p>Desde un archivo de tu equipo o la URL de una página pública compatible con yt-dlp. La extensión para Chrome, Edge y Brave envía la página actual a tu Snipra local.</p></details>
+          <details><summary>¿Qué puedo exportar?</summary><p>Clips en 9:16, 1:1 y 16:9 con subtítulos, composiciones de varios clips, el video original o solo el audio.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="cta">
+          <p class="kicker">Listo cuando tú lo estés</p>
+          <h2>Tus próximos clips, hechos en tu equipo</h2>
+          <p class="sub">Gratis y de código abierto. Sin cuentas ni suscripciones.</p>
+          <div class="actions center">
+            <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Descargar para macOS <span aria-hidden="true">→</span></a>
+            <a class="btn primary" href="#windows">Usar en Windows <span aria-hidden="true">→</span></a>
+            <a class="btn" href="https://github.com/kerwilgil/snipra-video">Ver el código</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Snipra es código abierto bajo licencia <a href="https://github.com/kerwilgil/snipra-video/blob/main/LICENSE">MIT</a>, creado por Kerwil Gil. La app de macOS incluye FFmpeg (GPL-3.0-or-later); los avisos y el código fuente correspondiente están en la release.</p>
-    <p><a href="https://github.com/kerwilgil/snipra-video">GitHub</a> <a href="https://github.com/kerwilgil/snipra-video/blob/main/docs/LICENSE_COMPLIANCE.md">Licencias</a></p>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="#"><img src="assets/snipra-logo.png" alt="" width="28" height="28"><span>Snipra</span></a>
+          <p>Clips de tus videos con subtítulos, hechos en tu equipo. IA externa opcional.</p>
+          <p class="mono">MIT · Local-first · Kerwil Gil</p>
+        </div>
+        <div>
+          <h4>Producto</h4>
+          <ul>
+            <li><a href="#recorrido">Recorrido</a></li>
+            <li><a href="#empezar">Cómo empezar</a></li>
+            <li><a href="#faq">Preguntas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Documentación</h4>
+          <ul>
+            <li><a href="https://github.com/kerwilgil/snipra-video/blob/main/docs/INSTALL_MACOS.md">Instalar en macOS</a></li>
+            <li><a href="https://github.com/kerwilgil/snipra-video/blob/main/docs/ARCHITECTURE.md">Arquitectura</a></li>
+            <li><a href="https://github.com/kerwilgil/snipra-video/blob/main/docs/BROWSER_EXTENSION.md">Extensión</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Proyecto</h4>
+          <ul>
+            <li><a href="https://github.com/kerwilgil/snipra-video">Repositorio</a></li>
+            <li><a href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Versión 1.0.0</a></li>
+            <li><a href="https://github.com/kerwilgil/snipra-video/blob/main/docs/LICENSE_COMPLIANCE.md">Licencias</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>© 2026 Kerwil Gil. Código bajo licencia <a href="https://github.com/kerwilgil/snipra-video/blob/main/LICENSE">MIT</a>.</p>
+        <p>La app de macOS incluye FFmpeg (GPL-3.0-or-later); los avisos y el código fuente correspondiente están en la release.</p>
+      </div>
+    </div>
+    <p class="wordmark" aria-hidden="true">snipra</p>
   </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      function show(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) show(tabs[(i + d + tabs.length) % tabs.length], true);
+        });
+      });
+      show(tabs[0]);
+    })();
+  </script>
 </body>
 </html>
