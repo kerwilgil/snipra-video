@@ -8,8 +8,8 @@
   --niebla: #b9c3ec;
   --blanco: #f3f5ff;
   --ancho: 72rem;
-  --texto: 1.0625rem;
-  font-family: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --texto: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
 }
 
@@ -33,13 +33,13 @@ a:focus-visible, .btn:focus-visible {
 }
 
 h1, h2, h3 {
-  font-family: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-family: inherit;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   margin: 0;
 }
-h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 700; margin-bottom: 2rem; }
-h3 { font-size: 1.2rem; font-weight: 650; }
+h2 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); font-weight: 600; margin-bottom: 1.75rem; }
+h3 { font-size: 1.05rem; font-weight: 600; }
 p { margin: 0; }
 
 code {
@@ -78,8 +78,8 @@ code {
   gap: 0.6rem;
   color: var(--blanco);
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-weight: 600;
+  font-size: 1.1rem;
 }
 .brand img { border-radius: 9px; }
 .top nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
@@ -101,6 +101,7 @@ main > section {
   color: var(--blanco);
   text-decoration: none;
   font-weight: 600;
+  font-size: 0.95rem;
   background: transparent;
 }
 .btn:hover { border-color: var(--cian); }
@@ -122,11 +123,11 @@ main > .hero {
   align-items: center;
 }
 .hero h1 {
-  font-size: clamp(2.3rem, 5vw, 3.9rem);
-  font-weight: 750;
-  max-width: 15ch;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 650;
+  max-width: 20ch;
 }
-.lede { margin-top: 1.5rem; color: var(--niebla); font-size: 1.2rem; max-width: 34rem; }
+.lede { margin-top: 1.25rem; color: var(--niebla); font-size: 1.075rem; max-width: 34rem; }
 .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
 .fine { margin-top: 1.25rem; color: var(--niebla); font-size: 0.9rem; max-width: 34rem; }
 
@@ -182,8 +183,8 @@ main > .hero {
   position: absolute;
   left: 0.75rem;
   bottom: 0.6rem;
-  font-weight: 700;
-  font-size: 1.05rem;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 .f916 { width: 26%; aspect-ratio: 9 / 16; animation-delay: 700ms; }
 .f11 { width: 30%; aspect-ratio: 1 / 1; animation-delay: 1050ms; }
@@ -255,7 +256,15 @@ main > .hero {
 .gallery .tall { grid-row: span 2; }
 .gallery .tall img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
 .gallery figcaption { margin-top: 0.6rem; color: var(--niebla); font-size: 0.95rem; }
-.credit { margin-top: 1.5rem; color: var(--niebla); font-size: 0.85rem; }
+.credit {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  color: var(--niebla);
+  opacity: 0.7;
+}
+.credit a { color: inherit; }
 
 /* Privacidad */
 .private-grid {
@@ -276,8 +285,8 @@ main > .hero {
 }
 .providers caption {
   text-align: left;
-  font-weight: 650;
-  font-size: 1.2rem;
+  font-weight: 600;
+  font-size: 1.05rem;
   padding-bottom: 0.75rem;
 }
 .providers th, .providers td {
@@ -295,7 +304,7 @@ main > .hero {
   grid-template-columns: repeat(2, 1fr);
   gap: 2rem 3rem;
 }
-.platforms dt { font-weight: 650; font-size: 1.15rem; }
+.platforms dt { font-weight: 600; font-size: 1.05rem; }
 .platforms dd { margin: 0.35rem 0 0; color: var(--niebla); max-width: 32rem; }
 
 /* Empezar */
