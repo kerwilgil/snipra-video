@@ -1,7 +1,9 @@
 # Changelog
 
-## 1.0.0 — candidato, aún no publicado
+## 1.0.0 — 18 nov 2026
 
+- Paquete .deb para Ubuntu 24.04 amd64 (`snipra_1.0.0_amd64.deb`), con su `.sha256`
+  y SBOM CycloneDX, añadido a la release 1.0.0 en diciembre de 2026.
 - Flujo local de video: ingest por URL pública o archivo, detección de clips,
   scoring determinista y export de resultados.
 - Render 9:16, 1:1 y 16:9, subtítulos y composiciones sobre clips existentes.
