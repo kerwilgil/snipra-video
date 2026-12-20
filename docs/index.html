@@ -45,13 +45,14 @@
         <p class="lede">Snipra transcribe tu video, encuentra los momentos con más fuerza y los exporta en vertical, cuadrado y horizontal, con subtítulos. Todo corre en local. La IA externa es opcional.</p>
         <div class="actions">
           <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Descargar para macOS <span aria-hidden="true">→</span></a>
+          <a class="btn primary" href="#ubuntu">Descargar para Ubuntu <span aria-hidden="true">→</span></a>
           <a class="btn primary" href="#windows">Usar en Windows <span aria-hidden="true">→</span></a>
         </div>
         <div class="alt">
           <span>¿Prefieres compilarlo?</span>
           <a class="pill" href="https://github.com/kerwilgil/snipra-video">Ver el código <span class="mono">kerwilgil/snipra-video</span></a>
         </div>
-        <p class="meta mono">Mac con Apple Silicon, macOS 27 o superior <span aria-hidden="true">/</span> Windows desde el código fuente</p>
+        <p class="meta mono">Mac con Apple Silicon, macOS 27 o superior <span aria-hidden="true">/</span> Ubuntu 24.04 amd64 <span aria-hidden="true">/</span> Windows desde el código fuente</p>
       </div>
 
       <div class="wrap">
@@ -181,7 +182,7 @@
         <header class="head">
           <p class="kicker"><span>03</span>Cómo empezar</p>
           <h2 id="empezar-t">Instálalo y crea tu primer clip</h2>
-          <p class="sub">En Mac es una app. En Windows, un script lo arranca todo.</p>
+          <p class="sub">En Mac es una app. En Ubuntu 24.04, un paquete .deb. En Windows, un script lo arranca todo.</p>
         </header>
         <div class="start-grid">
           <ol class="steps">
@@ -200,6 +201,22 @@
                 <li>Sin notarizar: la autorizas en Privacidad y seguridad</li>
               </ul>
               <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Descargar la versión 1.0.0 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="option" id="ubuntu">
+              <h3>Ubuntu 24.04 amd64</h3>
+              <p>Paquete <code>.deb</code> de 115 MB. Instala <code>ffmpeg</code> y las dependencias del sistema.</p>
+              <ul class="checks">
+                <li>Solo Ubuntu 24.04 amd64</li>
+                <li>Verifica el SHA-256 con <code>snipra_1.0.0_amd64.deb.sha256</code></li>
+                <li>Datos en <code>~/.local/share/snipra</code>; Whisper <code>base</code> se descarga al primer uso</li>
+                <li>Sin extra <code>vision</code>: el reencuadre usa center o blur, igual que en macOS</li>
+                <li>Sin actualización automática ni repositorio APT firmado</li>
+              </ul>
+<pre><code>sha256sum -c snipra_1.0.0_amd64.deb.sha256
+sudo apt install ./snipra_1.0.0_amd64.deb</code></pre>
+              <p>Luego abre <code>snipra</code> desde el menú de aplicaciones o la terminal.</p>
+              <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/download/v1.0.0/snipra_1.0.0_amd64.deb">Descargar el .deb <span aria-hidden="true">→</span></a>
+              <a class="link" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Checksum y SBOM en la release <span aria-hidden="true">→</span></a>
             </article>
             <article class="option" id="windows">
               <h3>Windows, desde el código</h3>
@@ -258,7 +275,8 @@ powershell -ExecutionPolicy Bypass -File scripts/start-snipra.ps1 -NoVision -NoO
           <details><summary>¿Snipra es gratis?</summary><p>Sí. Es código abierto bajo licencia MIT.</p></details>
           <details><summary>¿Necesito internet o una clave de IA?</summary><p>No. Por defecto detecta los momentos con reglas locales. Internet solo hace falta para descargar videos por URL, usar un proveedor de IA o bajar un modelo de transcripción distinto del base.</p></details>
           <details><summary>¿Qué IA puedo conectar?</summary><p>OpenAI, Claude y NVIDIA NIM con tu clave de API, o Claude Code y Codex con la sesión de su CLI. Si el proveedor falla, Snipra vuelve a la detección local.</p></details>
-          <details><summary>¿Funciona en Windows?</summary><p>Sí, desde el código fuente, con el script <code>scripts/start-snipra.ps1</code> que arranca el backend y la interfaz. macOS Intel y Linux no tienen distribución oficial por ahora.</p></details>
+          <details><summary>¿Funciona en Windows?</summary><p>Sí, desde el código fuente, con el script <code>scripts/start-snipra.ps1</code> que arranca el backend y la interfaz. macOS Intel y otras distribuciones Linux no tienen distribución oficial por ahora.</p></details>
+          <details><summary>¿Funciona en Ubuntu?</summary><p>Sí, en Ubuntu 24.04 amd64, con el paquete <code>snipra_1.0.0_amd64.deb</code>. Instálalo con <code>sudo apt install ./snipra_1.0.0_amd64.deb</code> y abre <code>snipra</code>. El extra de visión no está incluido. No hay actualización automática ni repositorio APT firmado.</p></details>
           <details><summary>¿Por qué macOS me pide autorizar la app?</summary><p>La versión 1.0.0 tiene firma ad hoc y no está notarizada por Apple. Ábrela una vez, ve a Ajustes del Sistema, Privacidad y seguridad, y pulsa Abrir igualmente.</p></details>
           <details><summary>¿Dónde se guardan mis videos?</summary><p>En tu equipo: trabajos, base de datos y exportaciones viven en local, y los servicios solo escuchan en loopback.</p></details>
           <details><summary>¿Desde dónde puedo importar?</summary><p>Desde un archivo de tu equipo o la URL de una página pública compatible con yt-dlp. La extensión para Chrome, Edge y Brave envía la página actual a tu Snipra local.</p></details>
@@ -275,6 +293,7 @@ powershell -ExecutionPolicy Bypass -File scripts/start-snipra.ps1 -NoVision -NoO
           <p class="sub">Gratis y de código abierto. Sin cuentas ni suscripciones.</p>
           <div class="actions center">
             <a class="btn primary" href="https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0">Descargar para macOS <span aria-hidden="true">→</span></a>
+            <a class="btn primary" href="#ubuntu">Descargar para Ubuntu <span aria-hidden="true">→</span></a>
             <a class="btn primary" href="#windows">Usar en Windows <span aria-hidden="true">→</span></a>
             <a class="btn" href="https://github.com/kerwilgil/snipra-video">Ver el código</a>
           </div>

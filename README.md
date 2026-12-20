@@ -23,7 +23,7 @@
   <a href="#validación-y-limitaciones">Pruebas</a>
 </p>
 
-> **Snipra 1.0.0 · macOS Apple Silicon (arm64).** Descarga `Snipra.app` desde [Releases](https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0). La app **no está notarizada** (firma ad hoc): macOS pedirá autorizarla manualmente. En Windows, Snipra se ejecuta desde el código fuente.
+> **Snipra 1.0.0 · macOS Apple Silicon (arm64) y Ubuntu 24.04 amd64.** Descarga `Snipra.app` o `snipra_1.0.0_amd64.deb` desde [Releases](https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0). La app de macOS **no está notarizada** (firma ad hoc): macOS pedirá autorizarla manualmente. En Windows, Snipra se ejecuta desde el código fuente.
 
 ### Descargar para macOS (Apple Silicon)
 
@@ -32,6 +32,16 @@
 3. Requisitos: Mac con chip Apple Silicon (M1 o posterior) y macOS 27.0 o superior. **No funciona en Intel.**
 4. Es una build sin Developer ID ni notarización. No desactives Gatekeeper; sigue la guía [`docs/INSTALL_MACOS.md`](docs/INSTALL_MACOS.md).
 5. Licencias y código fuente: la app incluye FFmpeg (GPL-3.0-or-later) y otras bibliotecas. Los avisos van en `LICENSES/` y el código fuente correspondiente es `snipra-macos-1.0.0-corresponding-source.zip` en la misma release. Detalle y límites: [`docs/LICENSE_COMPLIANCE.md`](docs/LICENSE_COMPLIANCE.md) (sin revisión jurídica; patentes de códecs no evaluadas).
+
+### Descargar para Ubuntu 24.04 (amd64)
+
+1. Descarga [`snipra_1.0.0_amd64.deb`](https://github.com/kerwilgil/snipra-video/releases/download/v1.0.0/snipra_1.0.0_amd64.deb) (**115 MB** / 115,524,964 bytes) y el checksum [`snipra_1.0.0_amd64.deb.sha256`](https://github.com/kerwilgil/snipra-video/releases/download/v1.0.0/snipra_1.0.0_amd64.deb.sha256). Verifica con `sha256sum -c snipra_1.0.0_amd64.deb.sha256`. SHA-256: `8d8a838c5b11bf887cbfca6c4885c4b95d3535684510006519405c7b825ba4cf`.
+2. Instala con `sudo apt install ./snipra_1.0.0_amd64.deb`. El paquete instala `ffmpeg` y las dependencias del sistema automáticamente.
+3. Abre `snipra` desde el menú de aplicaciones o la terminal.
+4. Requisitos: **solo Ubuntu 24.04 amd64**. No hay paquete para otras versiones, otras arquitecturas ni otras distribuciones Linux.
+5. Los datos locales se guardan en `~/.local/share/snipra`. El modelo Whisper `base` se descarga en el primer uso.
+6. Límites: el extra `vision` **no está incluido** (el reencuadre degrada a center/blur, igual que en macOS). No hay actualización automática ni repositorio APT firmado.
+7. SBOM CycloneDX: [`SNIPRA-1.0.0-ubuntu-amd64.cdx.json`](https://github.com/kerwilgil/snipra-video/releases/download/v1.0.0/SNIPRA-1.0.0-ubuntu-amd64.cdx.json) en la misma release.
 
 Snipra es una aplicación **local-first** para importar archivos o URLs compatibles, analizar medios, producir clips en varios formatos, componer videos y revisar la calidad de salida. El procesamiento principal y los datos de trabajo residen en el equipo. Los proveedores de IA externos son **optativos** y solo se utilizan cuando se configuran y seleccionan explícitamente.
 
@@ -156,12 +166,13 @@ Toda la arquitectura técnica: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 |---|---|
 | Windows | Ejecución de escritorio desde el código fuente. |
 | macOS Apple Silicon | `Snipra.app` arm64 en [Releases](https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0). Firma ad hoc, **sin notarización**: autorización manual en Gatekeeper. |
-| macOS Intel y Linux | Sin distribución nativa oficial. |
+| Ubuntu 24.04 amd64 | Paquete `.deb` en [Releases](https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0). Instala `ffmpeg` y dependencias con `apt`. Extra `vision` no incluido; sin actualización automática ni repositorio APT firmado. |
+| macOS Intel y otras distribuciones Linux | Sin distribución nativa oficial. |
 | Chromium | Extensión descomprimida para Chrome, Edge y Brave con la API local activa. |
 
 ## Instalación y desarrollo
 
-Ejecuta Snipra desde el código fuente siguiendo estos pasos.
+En Ubuntu 24.04 amd64 instala el paquete `.deb`. En Windows y en macOS de desarrollo, ejecuta Snipra desde el código fuente.
 
 ### Windows (entorno de desarrollo)
 
@@ -181,6 +192,19 @@ powershell -ExecutionPolicy Bypass -File scripts/start-snipra.ps1 -NoVision -NoO
 Abrir `http://localhost:5173`.
 
 Opciones del script: `-NoVision` instala el backend sin el extra de visión (el reencuadre usa recorte centrado o desenfoque), `-NoOpen` no abre el navegador, y `-BackendPort` y `-FrontendPort` cambian los puertos (8000 y 5173 por defecto). `Start-Snipra.bat` y `Stop-Snipra.bat` arrancan y detienen Snipra con doble clic.
+
+### Ubuntu 24.04 (amd64)
+
+Requisitos: Ubuntu 24.04 amd64. El paquete `.deb` instala `ffmpeg` y las dependencias del sistema.
+
+```sh
+# Descarga snipra_1.0.0_amd64.deb y snipra_1.0.0_amd64.deb.sha256 desde Releases
+sha256sum -c snipra_1.0.0_amd64.deb.sha256
+sudo apt install ./snipra_1.0.0_amd64.deb
+snipra
+```
+
+También puedes abrir `snipra` desde el menú de aplicaciones. Los datos locales quedan en `~/.local/share/snipra`; el modelo Whisper `base` se descarga en el primer uso. El extra `vision` no va incluido: el reencuadre usa recorte centrado o desenfoque. No hay actualización automática ni repositorio APT firmado.
 
 ### macOS desde el código fuente
 
@@ -219,7 +243,7 @@ La configuración del backend vive en `backend/.env`. Los launchers lo crean des
 | `YT_DLP_COOKIES_PATH` | vacía | Ruta absoluta a un archivo de cookies `.txt`. |
 | `ALLOW_PRIVATE_DOWNLOADS` | `false` | Permite descargar desde direcciones de red privada. Actívalo solo en una LAN de confianza. |
 
-Los datos de trabajo, la base SQLite, los logs y las exportaciones se guardan en `storage/`, en la raíz del proyecto.
+Los datos de trabajo, la base SQLite, los logs y las exportaciones se guardan en `storage/`, en la raíz del proyecto. En el paquete de Ubuntu 24.04 amd64 se guardan en `~/.local/share/snipra`.
 
 ## Validación y limitaciones
 
@@ -309,4 +333,4 @@ Código fuente bajo licencia [MIT](LICENSE), © 2026 Kerwil Gil. Los componentes
 
 ---
 
-<p align="center"><strong>Snipra 1.0.0 · Local-first · Código fuente público · macOS arm64 sin notarizar</strong></p>
+<p align="center"><strong>Snipra 1.0.0 · Local-first · Código fuente público · macOS arm64 sin notarizar · Ubuntu 24.04 amd64</strong></p>
