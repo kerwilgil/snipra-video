@@ -3,13 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snipra · Clips de tus videos, hechos en tu equipo</title>
+  <title>Snipra · Crea clips con subtítulos de tus videos, en local</title>
   <meta name="description" content="Snipra convierte un video largo en clips 9:16, 1:1 y 16:9 con subtítulos, en tu propio equipo. Código abierto (MIT). IA externa opcional.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://kerwilgil.github.io/snipra-video/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Snipra">
+  <meta property="og:locale" content="es_PA">
+  <meta property="og:url" content="https://kerwilgil.github.io/snipra-video/">
   <meta property="og:title" content="Snipra · Clips de tus videos, hechos en tu equipo">
   <meta property="og:description" content="Importa un video o una URL, deja que Snipra encuentre los momentos y exporta clips con subtítulos. Local-first y de código abierto.">
+  <meta property="og:image" content="https://kerwilgil.github.io/snipra-video/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snipra: del video largo a clips listos, sin salir de tu equipo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kerwil_">
   <meta name="theme-color" content="#07080c">
-  <link rel="icon" href="assets/snipra-logo.png">
+  <link rel="icon" href="assets/snipra-icon-128.png">
   <link rel="stylesheet" href="landing.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://kerwilgil.github.io/snipra-video/",
+  "url": "https://kerwilgil.github.io/snipra-video/",
+  "name": "Snipra",
+  "description": "Snipra convierte un video largo en clips 9:16, 1:1 y 16:9 con subtítulos, en tu propio equipo. Código abierto (MIT). IA externa opcional.",
+  "inLanguage": "es",
+  "softwareVersion": "1.0.0",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "macOS 27 o superior (Apple Silicon), Ubuntu 24.04 amd64, Windows (desde el código fuente)",
+  "downloadUrl": [
+    "https://github.com/kerwilgil/snipra-video/releases/tag/v1.0.0",
+    "https://github.com/kerwilgil/snipra-video/releases/download/v1.0.0/snipra_1.0.0_amd64.deb"
+  ],
+  "image": "https://kerwilgil.github.io/snipra-video/assets/og.png",
+  "screenshot": "https://kerwilgil.github.io/snipra-video/screenshots/promo/snipra-01-dashboard.png",
+  "sameAs": "https://github.com/kerwilgil/snipra-video",
+  "license": "https://github.com/kerwilgil/snipra-video/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://kerwilgil.pages.dev/#kerwil",
+    "name": "Kerwil Gil",
+    "url": "https://kerwilgil.pages.dev/"
+  }
+}
+  </script>
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -18,7 +63,7 @@
   <header class="top">
     <div class="wrap top-row">
       <a class="brand" href="#">
-        <img src="assets/snipra-logo.png" alt="" width="28" height="28">
+        <img src="assets/snipra-icon-128.png" alt="" width="28" height="28">
         <span>Snipra</span>
       </a>
       <nav aria-label="Principal">
@@ -306,7 +351,7 @@ powershell -ExecutionPolicy Bypass -File scripts/start-snipra.ps1 -NoVision -NoO
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-brand">
-          <a class="brand" href="#"><img src="assets/snipra-logo.png" alt="" width="28" height="28"><span>Snipra</span></a>
+          <a class="brand" href="#"><img src="assets/snipra-icon-128.png" alt="" width="28" height="28"><span>Snipra</span></a>
           <p>Clips de tus videos con subtítulos, hechos en tu equipo. IA externa opcional.</p>
           <p class="mono">MIT · Local-first · Kerwil Gil</p>
         </div>
